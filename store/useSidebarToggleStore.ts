@@ -9,22 +9,23 @@ import {
 } from "@/lib/DashboardPreferences";
 
 type SidebarToggleProps = {
-  showSidebar: boolean;
-  setShowSidebar: (status: boolean) => void;
+  // Desktop sidebar: labelled (true) or collapsed to the icon rail (false)
+  sidebarExpanded: boolean;
+  setSidebarExpanded: (expanded: boolean) => void;
   showMobileSidebar: boolean;
   setShowMobileSidebar: (status: boolean) => void;
 };
 
-// Seeded per request from the sidebar cookie so the server renders the rail
+// Seeded per request from the sidebar cookie so the server renders the sidebar
 // the way the user left it (see StoreProviders)
 export const createSidebarToggleStore = (preferences: DashboardPreferences) =>
   createStore<SidebarToggleProps>()((set) => ({
-    showSidebar: preferences.showSidebar,
-    setShowSidebar: (status) => {
-      set({ showSidebar: status });
-      writePreferenceCookie(PREFERENCE_COOKIES.showSidebar, status);
+    sidebarExpanded: preferences.sidebarExpanded,
+    setSidebarExpanded: (expanded) => {
+      set({ sidebarExpanded: expanded });
+      writePreferenceCookie(PREFERENCE_COOKIES.sidebarExpanded, expanded);
     },
-    // Only the desktop rail preference is remembered; the mobile overlay always starts closed
+    // Only the desktop sidebar preference is remembered; the mobile overlay always starts closed
     showMobileSidebar: false,
     setShowMobileSidebar: (status) => set({ showMobileSidebar: status }),
   }));

@@ -36,7 +36,9 @@ const PriorityCounts = ({
   ];
 
   return (
-    <div className="mt-4 flex items-center gap-6">
+    // Tighter in a narrow card (the expanded sidebar at 1200-1300px); wraps
+    // only if three-digit counts still don't fit
+    <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 @[15rem]:gap-x-6">
       {cardLoading ? (
         <>
           {[...Array(4)].map((_, i) => (

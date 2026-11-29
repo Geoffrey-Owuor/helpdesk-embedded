@@ -35,7 +35,7 @@ const TimingBreakdownCard = ({
 
   return (
     <div className="rounded-2xl border border-neutral-200 bg-white shadow-xs dark:border-neutral-800 dark:bg-neutral-950">
-      <div className="flex items-center justify-between gap-2 px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-6 py-4">
         <h2 className="flex items-center gap-2 text-lg font-semibold text-neutral-900 dark:text-white">
           <div className={indicatorIconCircle}>
             <Icon className="h-4 w-4" />

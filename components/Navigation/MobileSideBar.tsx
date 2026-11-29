@@ -14,18 +14,20 @@ import { hubUrl } from "@/lib/basePath";
 import {
   DashboardNavItem,
   HOME_NAV_ITEM,
+  NAV_ITEM_ACTIVE_CLASSES,
+  NAV_ITEM_INACTIVE_CLASSES,
   getDashboardNavGroups,
   isNavItemActive,
 } from "@/lib/dashboardNav";
 
 const BASE_ITEM_CLASSES =
   "flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white";
-const INACTIVE_ITEM_CLASSES = `${BASE_ITEM_CLASSES} text-neutral-700 hover:bg-neutral-200 dark:text-neutral-300 dark:hover:bg-neutral-800`;
+const INACTIVE_ITEM_CLASSES = `${BASE_ITEM_CLASSES} ${NAV_ITEM_INACTIVE_CLASSES}`;
 
-// Active styling matches the desktop rail's highlighted link
+// Same row colours as the desktop sidebar
 const linkClasses = (isActive: boolean) =>
   isActive
-    ? `${BASE_ITEM_CLASSES} bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200`
+    ? `${BASE_ITEM_CLASSES} ${NAV_ITEM_ACTIVE_CLASSES}`
     : INACTIVE_ITEM_CLASSES;
 
 type MobileSideBarProps = {

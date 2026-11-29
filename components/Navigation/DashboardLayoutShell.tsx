@@ -14,7 +14,9 @@ import UserSettings from "./UserSettings/UserSettings";
 
 const DashboardLayoutShell = ({ children }: { children: React.ReactNode }) => {
   const status = useDbStore((state) => state.status);
-  const showSidebar = useSidebarToggleStore((state) => state.showSidebar);
+  const sidebarExpanded = useSidebarToggleStore(
+    (state) => state.sidebarExpanded,
+  );
 
   const isAdminPanelOpen = useDashboardModalsStore(
     (state) => state.isAdminPanelOpen,
@@ -48,9 +50,9 @@ const DashboardLayoutShell = ({ children }: { children: React.ReactNode }) => {
 
       <DashboardSidebar />
       {/* Frame: positions the panel; it must not clip, so no radius/overflow here.
-          Full-bleed on mobile, inset beside the rail on desktop. */}
+          Full-bleed on mobile, inset beside the sidebar (expanded or icon rail) on desktop. */}
       <div
-        className={`custom:top-2 custom:right-2 custom:bottom-2 fixed inset-0 flex flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] ${showSidebar ? "custom:left-20" : "custom:left-2"}`}
+        className={`custom:top-2 custom:right-2 custom:bottom-2 fixed inset-0 flex flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] ${sidebarExpanded ? "custom:left-64" : "custom:left-19"}`}
       >
         {/* Topbar — a fixed row above the scroller (not sticky inside it), so the
             scrollbar starts below it and sticky page elements keep top-0 */}

@@ -9,8 +9,15 @@ import {
 } from "lucide-react";
 import { hasFeatureAccess, FEATURES } from "@/lib/FeatureAccess";
 
-// The dashboard navigation shared by the desktop rail (DashboardSidebar) and
-// the mobile drawer (MobileSideBar), so the two can't drift apart.
+// The dashboard navigation shared by the desktop sidebar (DashboardSidebar)
+// and the mobile drawer (MobileSideBar), so the two can't drift apart.
+
+// Row colours shared by both: a soft neutral tint for the current page, a
+// fainter one on hover, so the two never look the same
+export const NAV_ITEM_ACTIVE_CLASSES =
+  "bg-neutral-200/80 font-semibold text-neutral-900 dark:bg-neutral-800 dark:text-white";
+export const NAV_ITEM_INACTIVE_CLASSES =
+  "text-neutral-600 hover:bg-neutral-200/50 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800/60 dark:hover:text-neutral-100";
 
 // Items that open a dashboard modal instead of a page
 export type DashboardNavAction = "adminPanel";
@@ -18,8 +25,6 @@ export type DashboardNavAction = "adminPanel";
 type DashboardNavItemBase = {
   key: string;
   label: string;
-  // Fits the 64px desktop rail; the tooltip shows the full label
-  shortLabel: string;
   Icon: LucideIcon;
   // Keyboard shortcut shown in the tooltip and the More menu
   shortcut?: string;
@@ -52,7 +57,6 @@ export const HOME_NAV_ITEM: DashboardNavItem = {
   key: "home",
   href: HOME_HREF,
   label: "Dashboard",
-  shortLabel: "Home",
   Icon: LayoutDashboard,
 };
 
@@ -67,7 +71,6 @@ export function getDashboardNavGroups(user: NavUser): DashboardNavGroup[] {
           key: "newIssue",
           href: NEW_ISSUE_HREF,
           label: "New Issue",
-          shortLabel: "New Issue",
           Icon: CirclePlus,
           shortcut: "Ctrl + Q",
         },
@@ -76,7 +79,6 @@ export function getDashboardNavGroups(user: NavUser): DashboardNavGroup[] {
           key: "articles",
           href: "/dashboard/articles",
           label: "Articles Hub",
-          shortLabel: "Articles",
           Icon: NotebookPen,
         },
         ...(hasFeatureAccess(user, FEATURES.ANALYTICS)
@@ -86,7 +88,6 @@ export function getDashboardNavGroups(user: NavUser): DashboardNavGroup[] {
                 key: "analytics",
                 href: "/dashboard/analytics",
                 label: "Issues Analytics",
-                shortLabel: "Analytics",
                 Icon: ChartColumnBig,
               } satisfies DashboardNavItem,
             ]
@@ -103,7 +104,6 @@ export function getDashboardNavGroups(user: NavUser): DashboardNavGroup[] {
             key: "superadmin",
             href: "/dashboard/superadmin",
             label: "Super Admin",
-            shortLabel: "Super",
             Icon: ShieldPlus,
           } satisfies DashboardNavItem,
         ]
@@ -115,7 +115,6 @@ export function getDashboardNavGroups(user: NavUser): DashboardNavGroup[] {
             key: "adminPanel",
             action: "adminPanel",
             label: "Admin Panel",
-            shortLabel: "Admin",
             Icon: ShieldUser,
           } satisfies DashboardNavItem,
         ]
