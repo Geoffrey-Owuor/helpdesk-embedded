@@ -3,14 +3,15 @@
 // read them on the server and render the same UI the client will hydrate.
 
 export const PREFERENCE_COOKIES = {
-  showSidebar: "helpdesk_sidebar",
+  // "1" = expanded, "0" = collapsed to the icon rail
+  sidebarExpanded: "helpdesk_sidebar",
   isTableView: "helpdesk_table_view",
   agentAdminFilter: "helpdesk_agent_admin_filter",
   superAdminFilter: "helpdesk_super_admin_filter",
 } as const;
 
 export type DashboardPreferences = {
-  showSidebar: boolean;
+  sidebarExpanded: boolean;
   isTableView: boolean;
   // "agentAdminFilter" = own submissions, "" = incoming/assigned issues
   agentAdminFilter: string;
@@ -18,7 +19,7 @@ export type DashboardPreferences = {
 };
 
 export const defaultPreferences: DashboardPreferences = {
-  showSidebar: true,
+  sidebarExpanded: true,
   isTableView: false,
   agentAdminFilter: "",
   superAdminFilter: false,
@@ -34,7 +35,10 @@ export const readPreferences = (cookies: CookieReader): DashboardPreferences => 
   };
 
   return {
-    showSidebar: flag(PREFERENCE_COOKIES.showSidebar, defaultPreferences.showSidebar),
+    sidebarExpanded: flag(
+      PREFERENCE_COOKIES.sidebarExpanded,
+      defaultPreferences.sidebarExpanded,
+    ),
     isTableView: flag(PREFERENCE_COOKIES.isTableView, defaultPreferences.isTableView),
     agentAdminFilter:
       cookies.get(PREFERENCE_COOKIES.agentAdminFilter)?.value === "agentAdminFilter"
