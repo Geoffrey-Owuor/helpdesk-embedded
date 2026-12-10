@@ -10,6 +10,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useMemo, useState } from "react";
+import DefaultPriorityBadge from "./DefaultPriorityBadge";
 import EditIssueTypeInfo from "./EditIssueTypeInfo";
 import { arrayReducer } from "@/utils/ArrayReducer";
 import IssueTypesInfoSkeleton from "@/components/Skeletons/IssueTypesInfoSkeleton";
@@ -20,7 +21,6 @@ import { useAlertStore } from "@/store/useAlertStore";
 import { useOverlayStore } from "@/store/useOverlayStore";
 import apiClient from "@/lib/AxiosClient";
 import { getApiErrorMessage } from "@/utils/AxiosErrorHelper";
-import IssuePriorityFormatter from "@/components/Modules/IssuesData/IssuePriorityFormatter";
 import { AgentsInfoProps } from "./AgentsInfo";
 import SearchInput from "@/components/Modules/SuperAdmin/SearchInput";
 import { indicatorIconCircle } from "@/lib/indicatorStyles";
@@ -172,12 +172,13 @@ const IssueTypesInfo = ({
         </div>
       )}
 
-      <div className="grid gap-3">
+      {/* minmax(0, 1fr), so a long name truncates instead of widening the cards */}
+      <div className="grid grid-cols-1 gap-3">
         {filteredAgentsFlatInfo.map((item, index) => (
           // Outer wrapper div
           <div
             key={`${item.issue_type}-${index}`}
-            className="flex flex-col gap-4"
+            className="flex min-w-0 flex-col gap-4"
           >
             {/* The major card containing issue type information */}
             <div
@@ -188,38 +189,20 @@ const IssueTypesInfo = ({
               }`}
             >
               {/* Left Section: Issue Type And Agent Info */}
-              <div className="flex flex-col gap-4">
+              <div className="flex max-w-full min-w-0 flex-col gap-4">
                 {/* Issue Type */}
-                <div className="flex items-center gap-2">
-                  <div className="rounded-lg bg-neutral-100 p-2 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400">
+                <div className="flex min-w-0 items-center gap-2">
+                  <div className="shrink-0 rounded-lg bg-neutral-100 p-2 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400">
                     <Bug className="transition-colors group-hover:text-red-500" />
                   </div>
-                  <div className="flex flex-col">
+                  <div className="flex min-w-0 flex-col">
                     {/* Priority pill sits on the long name's line, not centred on both lines */}
-                    <div className="flex items-center gap-2">
-                      <h5 className="max-w-22.5 truncate text-sm font-semibold text-neutral-900 sm:max-w-none dark:text-neutral-100">
+                    <div className="flex min-w-0 items-center gap-2">
+                      {/* Truncates only when the card runs out of room */}
+                      <h5 className="min-w-0 truncate text-sm font-semibold text-neutral-900 dark:text-neutral-100">
                         {item.long_name}
                       </h5>
-                      {/* Hover, or tap/focus on touch screens, names the default priority */}
-                      <span
-                        tabIndex={0}
-                        aria-label={`Default priority: ${item.issue_priority}`}
-                        className="group/priority relative inline-flex shrink-0 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                      >
-                        <IssuePriorityFormatter
-                          priority={item.issue_priority}
-                          showText={false}
-                          nativeTitle={false}
-                        />
-                        <span
-                          role="tooltip"
-                          className="pointer-events-none absolute -top-9 left-1/2 z-50 -translate-x-1/2 rounded-lg bg-neutral-900 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-white opacity-0 shadow-lg transition-all duration-200 group-hover/priority:-translate-y-1 group-hover/priority:opacity-100 group-focus/priority:-translate-y-1 group-focus/priority:opacity-100 dark:bg-white dark:text-neutral-900"
-                        >
-                          Default priority: {item.issue_priority}
-                          {/* Tooltip Tail/Arrow */}
-                          <span className="absolute -bottom-1 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rotate-45 rounded-sm bg-neutral-900 dark:bg-white" />
-                        </span>
-                      </span>
+                      <DefaultPriorityBadge priority={item.issue_priority} />
                     </div>
                     {item.long_name !== item.issue_type && (
                       <span className="text-[10px] text-neutral-500">
