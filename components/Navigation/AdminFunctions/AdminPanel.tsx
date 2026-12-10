@@ -67,7 +67,7 @@ const AdminPanel = ({ showAdminPanel, setShowAdminPanel }: AdminPanelProps) => {
 
   // Mobile shared button base styles
   const baseMobileTabStyles =
-    "flex items-center gap-2 px-3 py-2 font-semibold text-sm transition-all duration-200 rounded-xl";
+    "flex min-w-0 items-center gap-2 px-3 py-2 font-semibold text-sm whitespace-nowrap transition-all duration-200 rounded-xl";
 
   return (
     <Modal
@@ -133,15 +133,16 @@ const AdminPanel = ({ showAdminPanel, setShowAdminPanel }: AdminPanelProps) => {
             onClick={() => setActiveTab("agent-info")}
             className={`${baseMobileTabStyles} flex-1 justify-center ${activeTab === "agent-info" ? activeTabStyles : inactiveTabStyles}`}
           >
-            <UsersRound className="h-4 w-4" />
-            Agents Info
+            <UsersRound className="h-4 w-4 shrink-0" />
+            {/* Same labels as the desktop sidebar: one line even at 320px */}
+            <span className="truncate">Agents</span>
           </button>
           <button
             onClick={() => setActiveTab("issue-info")}
             className={`${baseMobileTabStyles} flex-1 justify-center ${activeTab === "issue-info" ? activeTabStyles : inactiveTabStyles}`}
           >
-            <Bug className="h-4 w-4" />
-            Issue Types Info
+            <Bug className="h-4 w-4 shrink-0" />
+            <span className="truncate">Issue Types</span>
           </button>
         </div>
 
