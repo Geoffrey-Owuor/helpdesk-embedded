@@ -207,7 +207,7 @@ const SearchArea = ({ closeBar, children }: SearchAreaProps) => {
                         className={`shrink-0 ${dynamicCircleColor[record.issue_status]}`}
                       />
                       {/* Truncated Title */}
-                      <span className="line-clamp-1 text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                      <span className="line-clamp-1 text-sm font-semibold wrap-anywhere text-neutral-900 dark:text-neutral-100">
                         {record.issue_title || "Untitled"}
                       </span>
                     </div>
@@ -218,7 +218,7 @@ const SearchArea = ({ closeBar, children }: SearchAreaProps) => {
                   </div>
 
                   {/* Line-clamped description */}
-                  <p className="line-clamp-1 pl-6 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
+                  <p className="line-clamp-1 pl-6 text-xs leading-relaxed wrap-anywhere text-neutral-500 dark:text-neutral-400">
                     {record.issue_description || "No description provided."}
                   </p>
 
