@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import { useFocusTrapping } from "@/hooks/useFocusTrapping";
 import { useRouter, usePathname } from "next/navigation";
 import { useUser } from "@/contexts/UserContext";
 import {
@@ -24,6 +25,9 @@ import { NEW_ISSUE_HREF } from "@/lib/dashboardNav";
 // up (--breakpoint-custom in css/globals.css), so search is desktop-only
 const DESKTOP_QUERY = "(min-width: 1200px)";
 
+// Matches the longest exit animation in globals.css (.modal-backdrop[data-closing])
+const EXIT_DURATION_MS = 180;
+
 type BarRect = { top: number; left: number; width: number };
 
 const measure = (el: HTMLElement): BarRect => {
@@ -37,6 +41,24 @@ const MiddleBar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [rect, setRect] = useState<BarRect | null>(null);
   const barRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  // Stay mounted for the exit fade after `isOpen` turns false (as Modal does)
+  const [present, setPresent] = useState(isOpen);
+  if (isOpen && !present) setPresent(true);
+  const closing = present && !isOpen;
+
+  useEffect(() => {
+    if (!closing) return;
+    const timer = setTimeout(() => setPresent(false), EXIT_DURATION_MS);
+    return () => clearTimeout(timer);
+  }, [closing]);
+
+  const closePanel = useCallback(() => setIsOpen(false), []);
+
+  // Tab cycles inside the panel, Escape closes it, and focus goes back to
+  // where it was (the bar, when it was clicked) on close
+  useFocusTrapping(panelRef, isOpen, closePanel);
 
   const openPanel = useCallback(() => {
     const el = barRef.current;
@@ -62,15 +84,10 @@ const MiddleBar = () => {
 
   // --- Keyboard & Click Outside Listeners ---
   useEffect(() => {
-    // Handle '/' to open, 'Escape' to close
+    // Handle '/' to toggle (Escape is handled by useFocusTrapping)
     const handleKeyDown = (e: KeyboardEvent) => {
       // Don't trigger if the user is typing in a text input or textarea somewhere else
       const target = e.target as HTMLElement;
-
-      // Close when a user presses the escape key
-      if (e.key === "Escape" && isOpen) {
-        setIsOpen(false);
-      }
 
       if (
         ["INPUT", "TEXTAREA"].includes(target.tagName) ||
@@ -96,7 +113,7 @@ const MiddleBar = () => {
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen, router, togglePanel]);
+  }, [router, togglePanel]);
 
   // Follow the bar while open: the window resizing or the sidebar expanding /
   // collapsing (Shift+S, which doesn't resize the window) both move it. The
@@ -144,6 +161,9 @@ const MiddleBar = () => {
           ref={barRef}
           type="button"
           onClick={togglePanel}
+          aria-label="Quick navigation and issue search"
+          aria-haspopup="dialog"
+          aria-expanded={isOpen}
           aria-keyshortcuts="/"
           className="group relative flex h-10 w-full cursor-pointer items-center rounded-xl border border-neutral-200 bg-white pr-4 pl-10 text-sm text-neutral-400 transition-colors group-hover:text-neutral-600 hover:border-neutral-300 dark:border-neutral-800 dark:bg-neutral-900/50 dark:text-neutral-500 dark:group-hover:text-neutral-300 dark:hover:border-neutral-700"
         >
@@ -164,13 +184,19 @@ const MiddleBar = () => {
       </div>
 
       {/* ── PANEL ── (portaled so the backdrop covers the whole viewport, panel corners included) */}
-      {isOpen && rect && (
+      {present && rect && (
         <ClientPortal>
           <div
+            data-closing={closing || undefined}
             onClick={() => setIsOpen(false)}
-            className="fixed inset-0 z-100 bg-black/60 dark:bg-black/80"
+            className="modal-backdrop fixed inset-0 z-100 bg-black/60 dark:bg-black/80"
           >
             <div
+              ref={panelRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Quick navigation and issue search"
+              data-closing={closing || undefined}
               onClick={(e) => e.stopPropagation()}
               style={{
                 top: rect.top,
@@ -178,7 +204,7 @@ const MiddleBar = () => {
                 width: rect.width,
                 maxHeight: `min(40rem, calc(100dvh - ${rect.top}px - 1rem))`,
               }}
-              className="fixed flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-[0_16px_40px_-12px_rgba(0,0,0,0.15)] dark:border-neutral-800 dark:bg-neutral-950 dark:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.5)]"
+              className="middle-bar-panel fixed flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-[0_16px_40px_-12px_rgba(0,0,0,0.15)] dark:border-neutral-800 dark:bg-neutral-950 dark:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.5)]"
             >
               <SearchArea closeBar={() => setIsOpen(false)}>
                 {/* Quick Links (Rounded Pills) */}

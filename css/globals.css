@@ -541,6 +541,16 @@ html[data-theme="dark"] {
   }
 }
 
+/* MiddleBar's panel opens in place over the bar, so it only fades (no slide
+   or scale that would pull it off the bar). Its backdrop is .modal-backdrop. */
+.middle-bar-panel {
+  animation: modal-fade-in 120ms ease-out;
+}
+
+.middle-bar-panel[data-closing] {
+  animation: modal-fade-out 150ms ease-in forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .modal-panel {
     animation: modal-fade-in 150ms ease-out;
