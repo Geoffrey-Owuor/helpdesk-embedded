@@ -123,6 +123,35 @@ html[data-theme="dark"] .shell-ear {
   --ear-page: var(--color-neutral-950);
 }
 
+/*
+  Full-bleed sticky bars (StickyFilterPanel, MobileFilterBar, IssueHeader's
+  compact header): a ::before band, white with a bottom border, running past
+  the bar to both edges of #main-content. A border-image outset paints the
+  band (and its 1px bottom line) 100vmax past each side; that only counts as
+  ink overflow, unlike a ::before stretched with negative insets, which made
+  #main-content wider than its view and let scrollIntoView / focus slide the
+  page sideways. Fade the band with before:opacity-*.
+*/
+.full-bleed-bar::before {
+  --bleed-bg: var(--color-white);
+  --bleed-border: var(--color-neutral-200);
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-image: linear-gradient(
+      to top,
+      var(--bleed-border) 1px,
+      var(--bleed-bg) 1px
+    )
+    fill 0 / 0 / 0 100vmax;
+}
+
+html[data-theme="dark"] .full-bleed-bar::before {
+  --bleed-bg: var(--color-black);
+  --bleed-border: var(--color-neutral-800);
+}
+
 .shell-ear-tl {
   top: 0;
   left: 0;
@@ -539,6 +568,16 @@ html[data-theme="dark"] {
   .modal-panel[data-closing] {
     animation: modal-pop-out 150ms ease-in forwards;
   }
+}
+
+/* MiddleBar's panel opens in place over the bar, so it only fades (no slide
+   or scale that would pull it off the bar). Its backdrop is .modal-backdrop. */
+.middle-bar-panel {
+  animation: modal-fade-in 120ms ease-out;
+}
+
+.middle-bar-panel[data-closing] {
+  animation: modal-fade-out 150ms ease-in forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
