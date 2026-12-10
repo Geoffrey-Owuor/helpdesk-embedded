@@ -200,10 +200,26 @@ const IssueTypesInfo = ({
                       <h5 className="max-w-22.5 truncate text-sm font-semibold text-neutral-900 sm:max-w-none dark:text-neutral-100">
                         {item.long_name}
                       </h5>
-                      <IssuePriorityFormatter
-                        priority={item.issue_priority}
-                        showText={false}
-                      />
+                      {/* Hover, or tap/focus on touch screens, names the default priority */}
+                      <span
+                        tabIndex={0}
+                        aria-label={`Default priority: ${item.issue_priority}`}
+                        className="group/priority relative inline-flex shrink-0 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                      >
+                        <IssuePriorityFormatter
+                          priority={item.issue_priority}
+                          showText={false}
+                          nativeTitle={false}
+                        />
+                        <span
+                          role="tooltip"
+                          className="pointer-events-none absolute -top-9 left-1/2 z-50 -translate-x-1/2 rounded-lg bg-neutral-900 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-white opacity-0 shadow-lg transition-all duration-200 group-hover/priority:-translate-y-1 group-hover/priority:opacity-100 group-focus/priority:-translate-y-1 group-focus/priority:opacity-100 dark:bg-white dark:text-neutral-900"
+                        >
+                          Default priority: {item.issue_priority}
+                          {/* Tooltip Tail/Arrow */}
+                          <span className="absolute -bottom-1 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rotate-45 rounded-sm bg-neutral-900 dark:bg-white" />
+                        </span>
+                      </span>
                     </div>
                     {item.long_name !== item.issue_type && (
                       <span className="text-[10px] text-neutral-500">

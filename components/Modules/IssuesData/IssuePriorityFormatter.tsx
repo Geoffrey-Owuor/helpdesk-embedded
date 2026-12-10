@@ -12,12 +12,15 @@ interface IssuePriorityProps {
   showText?: boolean;
   // Shown inside the chip after the label - the chevron when it opens a picker
   trailing?: ReactNode;
+  // Drop the native title when the caller shows its own styled tooltip
+  nativeTitle?: boolean;
 }
 
 const IssuePriorityFormatter = ({
   priority,
   showText = true,
   trailing,
+  nativeTitle = true,
 }: IssuePriorityProps) => {
   const { icon: Icon, color } =
     priorityIndicators[priority] ?? unknownPriorityIndicator;
@@ -28,7 +31,7 @@ const IssuePriorityFormatter = ({
       <div
         role="img"
         aria-label={`${priority} priority`}
-        title={`${priority} priority`}
+        title={nativeTitle ? `${priority} priority` : undefined}
         className={`inline-flex items-center justify-center rounded-lg p-1.5 ${indicatorChip}`}
       >
         <Icon size={12} className={`shrink-0 ${color}`} />
