@@ -195,20 +195,22 @@ const IssueTypesInfo = ({
                     <Bug className="transition-colors group-hover:text-red-500" />
                   </div>
                   <div className="flex flex-col">
-                    <h5 className="max-w-22.5 truncate text-sm font-semibold text-neutral-900 sm:max-w-none dark:text-neutral-100">
-                      {item.long_name}
-                    </h5>
+                    {/* Priority pill sits on the long name's line, not centred on both lines */}
+                    <div className="flex items-center gap-2">
+                      <h5 className="max-w-22.5 truncate text-sm font-semibold text-neutral-900 sm:max-w-none dark:text-neutral-100">
+                        {item.long_name}
+                      </h5>
+                      <IssuePriorityFormatter
+                        priority={item.issue_priority}
+                        showText={false}
+                      />
+                    </div>
                     {item.long_name !== item.issue_type && (
                       <span className="text-[10px] text-neutral-500">
                         {item.issue_type}
                       </span>
                     )}
                   </div>
-                  {/* Priority Icon */}
-                  <IssuePriorityFormatter
-                    priority={item.issue_priority}
-                    showText={false}
-                  />
                 </div>
 
                 {/* Agent info */}
