@@ -5,13 +5,19 @@ import { IssueValueTypes } from "@/lib/assets";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchStore } from "@/store/useSearchStore";
 import { useRouter } from "next/navigation";
-import { useState, useMemo } from "react";
+import { useState, useMemo, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { dateFormatter } from "@/lib/assets";
 import { dynamicCircleColor } from "./Notifications/NotificationModal";
 import { Search, ArrowRight, Loader2, CircleDot, X } from "lucide-react";
 
-const SearchArea = ({ closeBar }: { closeBar: () => void }) => {
+type SearchAreaProps = {
+  closeBar: () => void;
+  // Rendered between the search input and the results (MiddleBar's quick navigation)
+  children?: ReactNode;
+};
+
+const SearchArea = ({ closeBar, children }: SearchAreaProps) => {
   const router = useRouter();
   const pathname = usePathname();
 
@@ -86,44 +92,49 @@ const SearchArea = ({ closeBar }: { closeBar: () => void }) => {
   };
 
   return (
-    <div className="flex max-h-[60vh] flex-col">
-      {/* ── TOP SECTION (Fixed/Non-Scrolling) ── */}
-      <div className="shrink-0 border-b border-neutral-100 px-4 dark:border-neutral-800">
-        <h3 className="mb-2 text-xs font-semibold tracking-wider text-neutral-400 uppercase">
-          Search
-        </h3>
+    <div className="flex min-h-0 flex-1 flex-col">
+      {/* ── SEARCH INPUT ── (bar height, icon where the bar's is, so the bar
+          reads as turning into this input when the panel opens over it) */}
+      <div className="relative flex h-10 shrink-0 items-center border-b border-neutral-100 dark:border-neutral-800">
+        <Search
+          aria-hidden="true"
+          className="pointer-events-none absolute left-3 h-4.5 w-4.5 text-neutral-400 dark:text-neutral-500"
+        />
+        {/* Not disabled while records load: the results area shows the
+            loading state, and focus has to land here when the panel opens */}
+        <input
+          type="text"
+          autoFocus
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Search issues..."
+          aria-label="Search issues"
+          className="h-full w-full bg-transparent pr-12 pl-10 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none dark:text-white dark:placeholder:text-neutral-500"
+        />
 
-        {/* Search Input Bar */}
-        <div className="relative">
-          <input
-            type="text"
-            autoFocus
-            disabled={recordsLoading}
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search issues..."
-            className="h-11 w-full px-0.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none dark:text-white dark:placeholder:text-neutral-500"
-          />
-
-          {!searchQuery.trim() && (
-            <kbd className="absolute top-1/2 right-0.5 -translate-y-1/2 rounded-md border border-neutral-300 px-1 py-0.5 text-xs font-semibold dark:border-neutral-700">
-              ESC
-            </kbd>
-          )}
-          {searchQuery.trim() && (
-            <button
-              onClick={() => setSearchQuery("")}
-              className="absolute top-1/2 right-0.5 -translate-y-1/2 rounded-full p-1 text-neutral-500 hover:bg-neutral-200 dark:hover:bg-neutral-800"
-            >
-              <X className="h-3 w-3" />
-            </button>
-          )}
-        </div>
+        {!searchQuery.trim() && (
+          <kbd className="pointer-events-none absolute right-3 rounded-md border border-neutral-300 px-1 py-0.5 text-xs font-semibold text-neutral-500 dark:border-neutral-700 dark:text-neutral-400">
+            ESC
+          </kbd>
+        )}
+        {searchQuery.trim() && (
+          <button
+            type="button"
+            onClick={() => setSearchQuery("")}
+            aria-label="Clear search"
+            className="absolute right-3 rounded-full p-1 text-neutral-500 hover:bg-neutral-200 dark:hover:bg-neutral-800"
+          >
+            <X className="h-3 w-3" />
+          </button>
+        )}
       </div>
 
-      {/* ── BOTTOM SECTION (Scrollable Results) ── */}
-      {/* Inset matches the rounded-2xl search panel it ends at */}
-      <div className="small-scrollbar flex-1 overflow-y-auto p-4 [--scrollbar-inset:1rem]">
+      {/* Quick navigation, between the input and the results */}
+      {children}
+
+      {/* ── RESULTS (Scrollable) ── */}
+      {/* Inset matches the rounded-xl search panel it ends at */}
+      <div className="small-scrollbar min-h-0 flex-1 overflow-y-auto p-4 [--scrollbar-inset:0.75rem]">
         {/* State 1: Data is currently loading */}
         {searchQuery.trim() && recordsLoading ? (
           <div className="flex h-32 flex-col items-center justify-center gap-3 text-neutral-400">
