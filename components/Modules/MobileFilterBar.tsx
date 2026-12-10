@@ -53,7 +53,7 @@ const MobileFilterBar = ({
     <>
       <div ref={sentinelRef} aria-hidden className="sm:hidden" />
       <div
-        className={`sticky top-0 z-50 flex items-center gap-2 bg-white py-2 before:absolute before:inset-y-0 before:-z-10 before:-inset-x-[100vw] before:border-b before:border-neutral-200 before:bg-white before:transition-opacity before:duration-150 sm:hidden motion-reduce:before:transition-none dark:bg-black dark:before:border-neutral-800 dark:before:bg-black ${
+        className={`full-bleed-bar sticky top-0 z-50 flex items-center gap-2 bg-white py-2 before:transition-opacity before:duration-150 motion-reduce:before:transition-none sm:hidden dark:bg-black ${
           isStuck ? "before:opacity-100" : "before:opacity-0"
         }`}
       >

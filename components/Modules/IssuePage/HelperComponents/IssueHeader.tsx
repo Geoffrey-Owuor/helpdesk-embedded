@@ -115,7 +115,7 @@ export const IssueHeader = ({
         <div
           inert={!isScrolledPast}
           aria-hidden={!isScrolledPast}
-          className={`absolute inset-x-0 isolate -mx-4 flex items-center gap-2 px-4 py-2 transition-[opacity,translate] duration-150 before:absolute before:-inset-x-[100vw] before:inset-y-0 before:-z-10 before:border-b before:border-neutral-200 before:bg-white dark:before:border-neutral-800 dark:before:bg-black ${
+          className={`full-bleed-bar absolute inset-x-0 isolate -mx-4 flex items-center gap-2 px-4 py-2 transition-[opacity,translate] duration-150 ${
             isScrolledPast
               ? "translate-y-0 opacity-100"
               : "pointer-events-none -translate-y-1 opacity-0"

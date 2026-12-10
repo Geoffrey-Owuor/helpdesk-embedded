@@ -19,7 +19,7 @@ const StickyFilterPanel = ({ children }: { children: ReactNode }) => {
     <>
       <div ref={sentinelRef} aria-hidden className="hidden sm:block" />
       <div
-        className={`sticky top-0 z-50 mb-4 hidden p-4 ring-1 ring-inset transition-[border-radius,box-shadow,background-color] duration-150 before:absolute before:inset-y-0 before:-z-10 before:-inset-x-[100vw] before:border-b before:border-neutral-200 before:bg-white before:transition-opacity before:duration-150 sm:block motion-reduce:transition-none motion-reduce:before:transition-none dark:before:border-neutral-800 dark:before:bg-black ${
+        className={`full-bleed-bar sticky top-0 z-50 mb-4 hidden p-4 ring-1 transition-[border-radius,box-shadow,background-color] duration-150 ring-inset before:transition-opacity before:duration-150 motion-reduce:transition-none motion-reduce:before:transition-none sm:block ${
           isStuck
             ? "rounded-none bg-transparent ring-transparent before:opacity-100"
             : "rounded-2xl bg-white ring-neutral-200 before:opacity-0 dark:bg-neutral-950 dark:ring-neutral-800"
