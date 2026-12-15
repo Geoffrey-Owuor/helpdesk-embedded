@@ -8,9 +8,8 @@ import {
   Wand2,
   Zap,
 } from "lucide-react";
-import { DbStatus, useDbStore } from "@/store/useDbStore";
+import { useDbStore } from "@/store/useDbStore";
 import { useEffect, useState } from "react";
-import { AppVersion } from "@/lib/assets";
 import DashboardSkeleton from "./DashboardSkeleton";
 import { useQuickCreateStore } from "@/store/useQuickCreateStore";
 import { homeUrl } from "@/lib/basePath";
@@ -24,7 +23,6 @@ const featureTicks = [
 const Hero = () => {
   const [fullUrl, setFullUrl] = useState("");
 
-  const status = useDbStore((state) => state.status);
   const triggerCheck = useDbStore((state) => state.triggerCheck);
   const openQuickCreate = useQuickCreateStore((state) => state.openQuickCreate);
 
@@ -37,14 +35,9 @@ const Hero = () => {
     Promise.resolve().then(() => setFullUrl(window.location.href));
   }, []);
 
-  const colorsMapping: Record<DbStatus, string> = {
-    checking: "bg-green-500",
-    degraded: "bg-amber-500",
-    ok: "bg-green-500",
-  };
   const showButton = fullUrl !== homeUrl;
   return (
-    <section className="relative overflow-hidden pt-10 pb-16">
+    <section className="relative overflow-hidden pt-16 pb-16 sm:pt-20">
       {/* ── Ambient backdrop ── */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="custom:px-8 relative h-full px-4">
@@ -68,22 +61,6 @@ const Hero = () => {
 
       <div className="custom:px-8 relative w-full px-4">
         <div className="mx-auto max-w-3xl text-center">
-          {/* Version badge — links through to the changelog */}
-          <Link
-            href="/changelog"
-            className="animate-fadeUp group mb-8 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white/70 py-1 pr-2 pl-3 text-sm text-neutral-600 shadow-sm backdrop-blur transition-colors hover:border-neutral-300 hover:text-neutral-900 dark:border-neutral-800 dark:bg-neutral-900/60 dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white"
-          >
-            <span
-              className={`flex h-2 w-2 shrink-0 rounded-full ${colorsMapping[status]}`}
-            />
-            HelpDesk {AppVersion}
-            <span className="h-3.5 w-px bg-neutral-200 dark:bg-neutral-700" />
-            <span className="inline-flex items-center gap-1 font-medium text-neutral-900 dark:text-white">
-              What&apos;s new
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-            </span>
-          </Link>
-
           {/* Headline */}
           <h1
             className="animate-fadeUp text-4xl font-bold tracking-tight text-balance text-neutral-950 sm:text-6xl dark:text-white"

@@ -1,6 +1,7 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
-import { ChevronDown, Check, X, Search } from "lucide-react";
+import { ChevronDown, Check, X } from "lucide-react";
+import DropdownSearchInput from "@/components/Modules/DropdownSearchInput";
 
 export interface DropdownOption {
   label: string;
@@ -111,17 +112,12 @@ const CustomDropdown = ({
         {isOpen && (
           <div className="absolute top-full left-0 z-20 mt-2 w-full rounded-xl border border-neutral-300 bg-white p-1 shadow-xl shadow-neutral-200/50 dark:border-neutral-700 dark:bg-neutral-950 dark:shadow-none">
             {showSearch && (
-              <div className="relative mb-1 px-0.5 pt-0.5">
-                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-3.5 w-3.5 -translate-y-1/2 text-neutral-400" />
-                <input
-                  type="text"
-                  autoFocus
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search..."
-                  className="h-8 w-full rounded-full border border-neutral-200 bg-neutral-50 pr-3 pl-8 text-sm outline-none placeholder:text-neutral-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white"
-                />
-              </div>
+              <DropdownSearchInput
+                value={search}
+                onChange={setSearch}
+                placeholder="Search..."
+                className="mb-1 px-0.5 pt-0.5"
+              />
             )}
             <div className="small-scrollbar max-h-60 overflow-y-auto">
               {filteredOptions.length === 0 ? (

@@ -1,5 +1,6 @@
 "use client";
-import { Bug, Check, ChevronDown, Loader2, Search, X } from "lucide-react";
+import { Bug, Check, ChevronDown, Loader2 } from "lucide-react";
+import DropdownSearchInput from "@/components/Modules/DropdownSearchInput";
 import { useEffect, useRef, useState, useMemo } from "react";
 import { fetchedIssueTypes } from "@/serverActions/GetIssueTypes";
 import apiClient from "@/lib/AxiosClient";
@@ -159,27 +160,12 @@ const IssueTypeModal = ({
 
           {/* SEARCH INPUT - Search threshold of six*/}
           {options.length > 6 && (
-            <div className="relative px-1 pb-2">
-              <div className="relative flex items-center">
-                <Search className="absolute left-2.5 h-3.5 w-3.5 text-neutral-400" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search Issue Types"
-                  className="w-full rounded-full border border-neutral-200 bg-neutral-100 py-2 pr-8 pl-8 text-xs text-neutral-900 placeholder-neutral-400 transition-colors focus:border-blue-500 focus:bg-white focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:placeholder-neutral-500 dark:focus:border-blue-500 dark:focus:bg-neutral-900"
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery("")}
-                    className="absolute right-2 rounded-full p-0.5 text-neutral-400 hover:bg-neutral-200 hover:text-neutral-600 dark:hover:bg-neutral-700 dark:hover:text-neutral-200"
-                  >
-                    <X className="h-3 w-3" />
-                  </button>
-                )}
-              </div>
-            </div>
+            <DropdownSearchInput
+              value={searchQuery}
+              onChange={setSearchQuery}
+              placeholder="Search Issue Types"
+              className="px-1 pb-2"
+            />
           )}
           <div className="small-scrollbar max-h-60 overflow-y-auto">
             {loading ? (
