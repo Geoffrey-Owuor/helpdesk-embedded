@@ -1,13 +1,7 @@
 "use client";
 import { useState, useRef, useEffect, useMemo } from "react";
-import {
-  ChevronDown,
-  Shield,
-  LucideIcon,
-  Headset,
-  Search,
-  X,
-} from "lucide-react";
+import { ChevronDown, Shield, LucideIcon, Headset } from "lucide-react";
+import DropdownSearchInput from "@/components/Modules/DropdownSearchInput";
 import FormAsterisk from "../../FormAsterisk";
 import { DropdownOption } from "./CustomDropDown";
 
@@ -115,27 +109,12 @@ const CustomAgentsDropdown = ({
         <ul className="absolute top-full left-0 z-70 mt-1.5 w-full gap-2 rounded-xl border border-neutral-200 bg-white px-1 py-2 shadow-xl dark:border-neutral-700 dark:bg-neutral-900">
           {/* SEARCH INPUT - Search threshold of six*/}
           {options.length >= 6 && (
-            <div className="relative px-1 pb-2">
-              <div className="relative flex items-center">
-                <Search className="absolute left-2.5 h-3.5 w-3.5 text-neutral-400" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search Agents"
-                  className="w-full rounded-full border border-neutral-200 bg-neutral-100 py-2 pr-8 pl-8 text-xs text-neutral-900 placeholder-neutral-400 transition-colors focus:border-blue-500 focus:bg-white focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:placeholder-neutral-500 dark:focus:border-blue-500 dark:focus:bg-neutral-900"
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery("")}
-                    className="absolute right-2 rounded-full p-0.5 text-neutral-400 hover:bg-neutral-200 hover:text-neutral-600 dark:hover:bg-neutral-700 dark:hover:text-neutral-200"
-                  >
-                    <X className="h-3 w-3" />
-                  </button>
-                )}
-              </div>
-            </div>
+            <DropdownSearchInput
+              value={searchQuery}
+              onChange={setSearchQuery}
+              placeholder="Search Agents"
+              className="px-1 pb-2"
+            />
           )}
 
           <div className="small-scrollbar flex max-h-60 flex-col overflow-y-auto">

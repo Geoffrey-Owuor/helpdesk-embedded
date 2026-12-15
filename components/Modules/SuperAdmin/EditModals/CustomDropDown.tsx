@@ -9,8 +9,8 @@ import {
   Siren,
   UserRound,
   KeyRound,
-  Search,
 } from "lucide-react";
+import DropdownSearchInput from "@/components/Modules/DropdownSearchInput";
 import FormAsterisk from "../../FormAsterisk";
 
 export type DropdownOption = {
@@ -126,17 +126,12 @@ const CustomDropdown = ({
       {isOpen && (
         <div className="absolute top-full left-0 z-70 mt-1.5 w-full rounded-xl border border-neutral-200 bg-white py-1.5 shadow-xl dark:border-neutral-700 dark:bg-neutral-900">
           {showSearch && (
-            <div className="relative mb-1.5 px-2">
-              <Search className="pointer-events-none absolute top-1/2 left-5 h-3.5 w-3.5 -translate-y-1/2 text-neutral-400" />
-              <input
-                type="text"
-                autoFocus
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search..."
-                className="h-8 w-full rounded-full border border-neutral-200 bg-neutral-50 pr-3 pl-8 text-sm text-neutral-900 outline-none placeholder:text-neutral-400 focus:border-neutral-400 focus:ring-2 focus:ring-neutral-200 dark:border-neutral-700 dark:bg-neutral-800 dark:text-white dark:focus:border-neutral-500 dark:focus:ring-neutral-700"
-              />
-            </div>
+            <DropdownSearchInput
+              value={search}
+              onChange={setSearch}
+              placeholder="Search..."
+              className="mb-1.5 px-2"
+            />
           )}
           <ul className="small-scrollbar max-h-60 overflow-y-auto">
             {/* Options list */}
