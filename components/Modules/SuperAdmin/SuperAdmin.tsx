@@ -8,6 +8,7 @@ import {
   Building2,
   KeyRound,
   Mail,
+  Newspaper,
   RotateCw,
   UsersRound,
   Contact,
@@ -16,6 +17,7 @@ import GroupEmailsModal from "./GroupEmails/GroupEmailsModal";
 import SpecialAccessModal from "./SpecialAccess/SpecialAccessModal";
 import DepartmentsModal from "./Departments/DepartmentsModal";
 import CompanyRecordsModal from "./CompanyRecords/CompanyRecordsModal";
+import PostNews from "../News/PostNews";
 
 const SuperAdmin = () => {
   const querClient = useQueryClient();
@@ -24,6 +26,7 @@ const SuperAdmin = () => {
   const [showDepartmentsModal, setShowDepartmentsModal] = useState(false);
   const [showSpecialAccessModal, setShowSpecialAccessModal] = useState(false);
   const [showRecordsModal, setShowRecordsModal] = useState(false);
+  const [showNewsModal, setShowNewsModal] = useState(false);
 
   const queryKey =
     activeTab === "users" ? ["UserCountsData"] : ["IssueCountsData"];
@@ -59,6 +62,13 @@ const SuperAdmin = () => {
         <SpecialAccessModal
           isModalOpen={showSpecialAccessModal}
           closeModal={() => setShowSpecialAccessModal(false)}
+        />
+      )}
+      {/* Company News Modal (home page news) */}
+      {showNewsModal && (
+        <PostNews
+          isOpen={showNewsModal}
+          closeModal={() => setShowNewsModal(false)}
         />
       )}
       <div className="py-6 md:py-3.5">
@@ -106,6 +116,15 @@ const SuperAdmin = () => {
             >
               <Mail strokeWidth={1.5} className="h-4 w-4" />
               <span>Group Emails</span>
+            </button>
+
+            {/* Company News Button - the news shown on the home page */}
+            <button
+              onClick={() => setShowNewsModal(true)}
+              className="inline-flex items-center gap-2 rounded-xl bg-neutral-100 px-3 py-2 text-sm text-neutral-800 hover:bg-neutral-200/60 dark:bg-neutral-800/60 dark:text-neutral-300 dark:hover:bg-neutral-800/80"
+            >
+              <Newspaper strokeWidth={1.5} className="h-4 w-4" />
+              <span>News</span>
             </button>
 
             {/* Special Access Button */}

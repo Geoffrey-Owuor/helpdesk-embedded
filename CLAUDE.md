@@ -52,7 +52,7 @@ Two separate states on `users`: `is_user_active = false` is a **deactivated** ac
 
 ### Roles & permissions
 
-Three roles on `users.role`: `user` (submit/view own issues, read articles), `agent` (works assigned issues), `admin` (manages issues/agents/issue-type mappings for their department - the admin panel routes `add-agent`, `delete-agent` (agents only), `add-issuetype`, `update-issuetype`, `delete-issuetype` are scoped to the admin's own department, and an issue type's agent must be an active agent/admin of it; access to the IT Team page). A separate `isSuper` boolean (backed by `super_admins`) grants full Super Admin panel access (users, staff departments, issue types, department→agent mappings, group emails) independent of `role`. When adding UI or API routes, gate on both `role` and `isSuper` as appropriate — they are orthogonal.
+Three roles on `users.role`: `user` (submit/view own issues, read articles), `agent` (works assigned issues), `admin` (manages issues/agents/issue-type mappings for their department - the admin panel routes `add-agent`, `delete-agent` (agents only), `add-issuetype`, `update-issuetype`, `delete-issuetype` are scoped to the admin's own department, and an issue type's agent must be an active agent/admin of it; access to the IT Team page). A separate `isSuper` boolean (backed by `super_admins`) grants full Super Admin panel access (users, staff departments, issue types, department→agent mappings, group emails, company news - the `News` modal; `PostNewsAction`/`DeleteNews` check `isSuper`) independent of `role`. When adding UI or API routes, gate on both `role` and `isSuper` as appropriate — they are orthogonal.
 
 ### App Router structure
 

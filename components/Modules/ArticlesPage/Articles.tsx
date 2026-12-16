@@ -3,49 +3,15 @@
 import { ArrowUpRight, FileText, PenLine } from "lucide-react";
 import PostArticle from "./PostArticle";
 import UserArticlesWrapper from "./UserArticlesWrapper";
-import { useUser } from "@/contexts/UserContext";
 import { useActiveTabStore } from "@/store/useActiveTabStore";
-import PostNews from "../News/PostNews";
-import { useState } from "react";
 import Link from "next/link";
-
-const NewsPostIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="1.3em"
-    height="1.3em"
-    viewBox="0 0 24 24"
-  >
-    <g fill="none" fillRule="evenodd" clipRule="evenodd">
-      <path
-        fill="#2859c5"
-        d="M10.75 10.75V7.5h2.5v3.25h3.25v2.5h-3.25v3.25h-2.5v-3.25H7.5v-2.5z"
-      ></path>
-      <path
-        fill="#8fbffa"
-        d="M12 3a9 9 0 1 1-9 9H1c0 6.075 4.925 11 11 11s11-4.925 11-11S18.075 1 12 1zm-8.82 7.199a9 9 0 0 1 .72-2.126l-1.8-.874a11 11 0 0 0-.88 2.602zm3.42-5.4a9 9 0 0 0-1.8 1.8L3.2 5.4a11 11 0 0 1 2.2-2.2l1.2 1.6Zm1.473-.9a9 9 0 0 1 2.126-.719l-.398-1.96c-.914.185-1.786.484-2.602.88z"
-      ></path>
-    </g>
-  </svg>
-);
 
 const Articles = () => {
   const activeTab = useActiveTabStore((state) => state.activeTab);
   const setActiveTab = useActiveTabStore((state) => state.setActiveTab);
 
-  const [postNewsOpen, setPostNewsOpen] = useState(false);
-
-  const { role } = useUser();
-
   return (
     <>
-      {/* Post News Modal */}
-      {postNewsOpen && (
-        <PostNews
-          isOpen={postNewsOpen}
-          closeModal={() => setPostNewsOpen(false)}
-        />
-      )}
       <div className="flex h-full w-full flex-col py-6 md:py-3.5">
         {/* Title Header */}
         <div className="mb-4 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
@@ -61,7 +27,7 @@ const Articles = () => {
             </p>
           </div>
 
-          {/* Action Buttons - Knowledge Base, Post News, Articles & Post Article */}
+          {/* Action Buttons - Knowledge Base, Articles & Post Article */}
           <div className="flex flex-wrap items-center gap-4">
             <Link
               href="/articles"
@@ -71,15 +37,6 @@ const Articles = () => {
               Knowledge Base...
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
-            {role !== "user" && (
-              <button
-                onClick={() => setPostNewsOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm text-blue-400 ring-1 ring-blue-400 transition-colors duration-200 hover:bg-blue-50 dark:hover:bg-blue-900/20"
-              >
-                <NewsPostIcon />
-                Post News
-              </button>
-            )}
             <div className="inline-flex h-fit w-fit items-center gap-1 rounded-2xl border border-neutral-200 bg-neutral-50 p-1 shadow-inner dark:border-neutral-800 dark:bg-neutral-950">
               <button
                 onClick={() => setActiveTab("articles")}

@@ -10,9 +10,14 @@ export interface AlertMessage {
 type PostNewsPayload = {
   title: string;
   description: string;
-  author: string;
 };
 
+// Matches the title input's maxLength in PostNews
+const MAX_TITLE_LENGTH = 100;
+
+// Company news (shown on the home page) is posted from the super admin
+// panel, so only super admins may post it. The author is the signed-in
+// super admin, never a value from the client.
 export async function PostNewsAction(
   data: PostNewsPayload,
 ): Promise<AlertMessage> {
@@ -24,10 +29,35 @@ export async function PostNewsAction(
       alertMessage: "Invalid user session",
     };
   }
+
+  if (!session.isSuper) {
+    return {
+      alertType: "error",
+      alertMessage: "You are not authorized to post news",
+    };
+  }
+
+  const title = data.title?.trim() ?? "";
+  const description = data.description?.trim() ?? "";
+
+  if (!title || !description) {
+    return {
+      alertType: "error",
+      alertMessage: "A title and a description are required",
+    };
+  }
+
+  if (title.length > MAX_TITLE_LENGTH) {
+    return {
+      alertType: "error",
+      alertMessage: `The title must be at most ${MAX_TITLE_LENGTH} characters`,
+    };
+  }
+
   try {
     await query(
       `INSERT INTO news(title, description, author) VALUES ($1, $2, $3)`,
-      [data.title, data.description, data.author],
+      [title, description, session.username],
     );
 
     return {
