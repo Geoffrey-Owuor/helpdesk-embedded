@@ -90,7 +90,8 @@ const MailDispatch = () => {
     setter((prev) => prev.filter((_, i) => i !== index));
   };
 
-  // Alt+S switches between the editor and the preview
+  // Alt+S switches between the editor and the preview (narrow forms only;
+  // wide ones show both)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.altKey && e.key.toLowerCase() === "s") {
@@ -310,8 +311,10 @@ const MailDispatch = () => {
           />
         </div>
 
-        {/* HTML Area with Preview Toggle */}
-        <div className="flex flex-col gap-2">
+        {/* HTML Area: the editor and the preview sit side by side when the
+            form is wide enough (a container query, since the sidebar changes
+            the width), otherwise Alt+S or the button switches between them */}
+        <div className="@container flex flex-col gap-2">
           <div className="flex items-center justify-between">
             <span className={labelClasses}>
               HTML Template <FormAsterisk />
@@ -319,7 +322,7 @@ const MailDispatch = () => {
             <button
               type="button"
               onClick={() => setIsPreview(!isPreview)}
-              className="group relative inline-flex items-center gap-1.5 rounded-lg bg-neutral-200 px-3 py-1.5 text-xs font-medium text-neutral-700 hover:bg-neutral-300 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700"
+              className="group relative inline-flex items-center gap-1.5 rounded-lg bg-neutral-200 px-3 py-1.5 text-xs font-medium text-neutral-700 hover:bg-neutral-300 @5xl:hidden dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700"
             >
               {isPreview ? (
                 <>
@@ -343,22 +346,15 @@ const MailDispatch = () => {
                 <div className="absolute -bottom-1 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rotate-45 rounded-sm bg-neutral-900 dark:bg-white" />
               </div>
             </button>
+            <span className="hidden items-center gap-1.5 text-xs text-neutral-400 @5xl:inline-flex dark:text-neutral-500">
+              <Eye size={14} /> Live preview
+            </span>
           </div>
 
-          {isPreview ? (
-            <div className="min-h-200 overflow-hidden rounded-xl border border-neutral-300 bg-white dark:border-neutral-700">
-              <iframe
-                srcDoc={
-                  htmlTemplate ||
-                  "<p style='color: gray; font-family: sans-serif; padding-left: 6px;'>Preview will appear here...</p>"
-                }
-                title="Email Preview"
-                className="h-full min-h-200 w-full border-none"
-                sandbox="allow-same-origin" // Restricts scripts from running automatically
-              />
-            </div>
-          ) : (
-            <div className="overflow-hidden rounded-xl border border-neutral-300 bg-white focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500 dark:border-neutral-700 dark:bg-[#0d1117]">
+          <div className="grid grid-cols-1 gap-4 @5xl:grid-cols-2">
+            <div
+              className={`min-w-0 overflow-hidden rounded-xl border border-neutral-300 bg-white focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500 @5xl:block dark:border-neutral-700 dark:bg-[#0d1117] ${isPreview ? "hidden" : ""}`}
+            >
               <CodeEditor
                 value={htmlTemplate}
                 language="html"
@@ -374,7 +370,21 @@ const MailDispatch = () => {
                 }}
               />
             </div>
-          )}
+
+            <div
+              className={`min-h-200 min-w-0 overflow-hidden rounded-xl border border-neutral-300 bg-white @5xl:block dark:border-neutral-700 ${isPreview ? "" : "hidden"}`}
+            >
+              <iframe
+                srcDoc={
+                  htmlTemplate ||
+                  "<p style='color: gray; font-family: sans-serif; padding-left: 6px;'>Preview will appear here...</p>"
+                }
+                title="Email Preview"
+                className="h-full min-h-200 w-full border-none"
+                sandbox="allow-same-origin" // Restricts scripts from running automatically
+              />
+            </div>
+          </div>
         </div>
 
         {/* Attachments */}
