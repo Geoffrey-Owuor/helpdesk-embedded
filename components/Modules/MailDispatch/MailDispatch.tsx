@@ -10,6 +10,7 @@ import { useConfirmStore } from "@/store/useConfirmStore";
 import { useOverlayStore } from "@/store/useOverlayStore";
 import { useAlertStore } from "@/store/useAlertStore";
 import { getApiErrorMessage } from "@/utils/AxiosErrorHelper";
+import { useUnsavedChangesGuard } from "@/hooks/useUnsavedChangesGuard";
 import DynamicEmailInput from "./DynamicEmailInput";
 import "@uiw/react-textarea-code-editor/dist.css";
 
@@ -63,6 +64,20 @@ const MailDispatch = () => {
     subject.trim() !== "" &&
     cleanList(toEmails).length > 0 &&
     htmlTemplate.trim() !== "";
+
+  // Anything typed or attached would be lost by leaving the page
+  const isDirty =
+    from !== "" ||
+    subject !== "" ||
+    [...toEmails, ...ccEmails, ...bccEmails].some((e) => e.trim() !== "") ||
+    htmlTemplate !== "" ||
+    files.length > 0;
+
+  useUnsavedChangesGuard(isDirty, {
+    title: "Discard This Email?",
+    description:
+      "You haven't sent this email. Leaving the page will discard what you've entered.",
+  });
 
   // Array handlers
   const handleArrayChange = (
