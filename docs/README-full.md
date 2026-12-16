@@ -10,7 +10,7 @@ HelpDesk is a centralized issue-tracking and internal knowledge-base application
 - **Knowledge base / Articles** — markdown-based articles with a code/markdown editor, table of contents, search/filter, and preview
 - **Notifications & changelog** — in-app notification feed and a changelog/news page
 - **Bug reporting** — in-app bug report form that emails the dev/admin team
-- **Custom email composer (PostMail)** — send ad-hoc HTML emails from within the app, with syntax-highlighted template editing and retry logic
+- **Mail Dispatch** (super admins, `/dashboard/mail-dispatch`) — send ad-hoc HTML emails from a chosen address, with syntax-highlighted template editing, a live preview and retry logic
 - **Excel export** — export issues and user lists to `.xlsx` via ExcelJS
 - **File attachments** — upload and view files attached to issues, stored under a configurable upload directory
 - **Authentication** — local email/password (bcrypt + JWT access/refresh tokens), Microsoft Entra ID SSO (`@azure/msal-node`), and a signed, time-limited SSO link for embedding the app in another site/portal

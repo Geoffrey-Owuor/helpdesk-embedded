@@ -1,7 +1,7 @@
 // NOTIFICATION_EMAILS_ENABLED=false turns off notification emails (issue
 // events and reminders) - handy in dev for exercising flows without mailing
 // anyone. Unset or "true" sends as normal. Essential emails (verification
-// codes, password resets, first-login links, bug reports) and PostMail always
+// codes, password resets, first-login links, bug reports) and Mail Dispatch always
 // send. Read on every call so it never needs a rebuild, only a restart.
 
 const FLAG = "NOTIFICATION_EMAILS_ENABLED";
