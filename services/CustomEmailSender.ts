@@ -14,7 +14,7 @@ export interface CustomEmailOptions {
   }[];
 }
 
-// PostMail's sender - an explicit admin action, so it ignores
+// Mail Dispatch's sender - an explicit admin action, so it ignores
 // NOTIFICATION_EMAILS_ENABLED and always sends
 export const sendCustomGraphEmail = async ({
   from,

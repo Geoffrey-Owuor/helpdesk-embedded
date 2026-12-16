@@ -3,6 +3,7 @@ import {
   CirclePlus,
   LayoutDashboard,
   LucideIcon,
+  MailPlus,
   NotebookPen,
   ShieldPlus,
   ShieldUser,
@@ -51,6 +52,8 @@ type NavUser = {
 const HOME_HREF = "/dashboard";
 
 export const NEW_ISSUE_HREF = "/dashboard/new-issue";
+
+export const MAIL_DISPATCH_HREF = "/dashboard/mail-dispatch";
 
 export const HOME_NAV_ITEM: DashboardNavItem = {
   kind: "link",
@@ -106,6 +109,13 @@ export function getDashboardNavGroups(user: NavUser): DashboardNavGroup[] {
             label: "Super Admin",
             Icon: ShieldPlus,
           } satisfies DashboardNavItem,
+          {
+            kind: "link",
+            key: "mailDispatch",
+            href: MAIL_DISPATCH_HREF,
+            label: "Mail Dispatch",
+            Icon: MailPlus,
+          } satisfies DashboardNavItem,
         ]
       : []),
     ...(user.role === "admin"
@@ -133,6 +143,7 @@ const SECTION_PATHS = [
   "/dashboard/articles",
   "/dashboard/analytics",
   "/dashboard/superadmin",
+  MAIL_DISPATCH_HREF,
 ];
 
 // A link is active on its page and everything under it (an article, an

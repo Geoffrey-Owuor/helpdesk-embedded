@@ -8,6 +8,7 @@ import {
   Search,
   LayoutDashboard,
   CirclePlus,
+  MailPlus,
   ShieldPlus,
   ShieldUser,
   NotebookPen,
@@ -19,7 +20,7 @@ import SearchArea from "./SearchArea";
 import ClientPortal from "../Modules/ClientPortal";
 import { hasFeatureAccess, FEATURES } from "@/lib/FeatureAccess";
 import { useDashboardModalsStore } from "@/store/useDashboardModalsStore";
-import { NEW_ISSUE_HREF } from "@/lib/dashboardNav";
+import { MAIL_DISPATCH_HREF, NEW_ISSUE_HREF } from "@/lib/dashboardNav";
 
 // The search bar is only rendered in the header from the "custom" breakpoint
 // up (--breakpoint-custom in css/globals.css), so search is desktop-only
@@ -239,6 +240,14 @@ const MiddleBar = () => {
                         onClick={() =>
                           handleNavigation("/dashboard/superadmin")
                         }
+                      />
+                    )}
+
+                    {isSuper && (
+                      <PillButton
+                        icon={<MailPlus size={14} />}
+                        label="Mail Dispatch"
+                        onClick={() => handleNavigation(MAIL_DISPATCH_HREF)}
                       />
                     )}
 

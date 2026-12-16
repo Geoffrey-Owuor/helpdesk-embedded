@@ -65,8 +65,10 @@ const PostNews = ({ closeModal, isOpen }: PostNewsProps) => {
       const message = await PostNewsAction({
         title,
         description,
-        author: username,
       });
+
+      triggerAlert(message.alertType, message.alertMessage);
+      if (message.alertType === "error") return;
 
       // Invalidate cache so new data appears instantly in the manage tab
       queryClient.invalidateQueries({ queryKey: ["newsData"] });
@@ -75,10 +77,8 @@ const PostNews = ({ closeModal, isOpen }: PostNewsProps) => {
       setTitle("");
       setDescription("");
 
-      // Optionally jump to manage tab or close modal
+      // Jump to the manage tab to show the new item
       setActiveTab("manage");
-
-      triggerAlert(message.alertType, message.alertMessage);
     } catch (error) {
       console.error("Error while trying to post the news:", error);
       triggerAlert("error", "Failed to post news. Please try again.");

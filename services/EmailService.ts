@@ -135,7 +135,7 @@ export const sendEmail = async ({
         body: {
           contentType: "HTML",
           // Every sendEmail email gets the unmonitored-mailbox notice
-          // (PostMail's sendCustomGraphEmail deliberately doesn't).
+          // (Mail Dispatch's sendCustomGraphEmail deliberately doesn't).
           content: withNoReplyNotice(html, subject),
         },
         toRecipients: toRecipients,

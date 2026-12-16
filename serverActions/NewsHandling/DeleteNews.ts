@@ -3,6 +3,7 @@ import { AlertMessage } from "./PostNewsAction";
 import { query } from "@/lib/Db";
 import { requireSession } from "@/lib/Auth";
 
+// Only super admins manage company news (see PostNewsAction)
 export async function DeleteNews(id: number): Promise<AlertMessage> {
   const session = await requireSession();
 
@@ -12,6 +13,13 @@ export async function DeleteNews(id: number): Promise<AlertMessage> {
       alertMessage: "Invalid user session",
     };
   }
+  if (!session.isSuper) {
+    return {
+      alertType: "error",
+      alertMessage: "You are not authorized to delete news",
+    };
+  }
+
   try {
     await query("DELETE FROM news WHERE id = $1", [id]);
 
