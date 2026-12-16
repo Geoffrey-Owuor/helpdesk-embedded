@@ -1,11 +1,10 @@
 "use client";
 
-import { ArrowUpRight, FileText, MailPlus, PenLine } from "lucide-react";
+import { ArrowUpRight, FileText, PenLine } from "lucide-react";
 import PostArticle from "./PostArticle";
 import UserArticlesWrapper from "./UserArticlesWrapper";
 import { useUser } from "@/contexts/UserContext";
 import { useActiveTabStore } from "@/store/useActiveTabStore";
-import PostMail from "./PostMail/PostMail";
 import PostNews from "../News/PostNews";
 import { useState } from "react";
 import Link from "next/link";
@@ -34,21 +33,12 @@ const Articles = () => {
   const activeTab = useActiveTabStore((state) => state.activeTab);
   const setActiveTab = useActiveTabStore((state) => state.setActiveTab);
 
-  const [isPostMailOpen, setIsPostMailOpen] = useState(false);
   const [postNewsOpen, setPostNewsOpen] = useState(false);
 
-  const { role, isSuper } = useUser();
+  const { role } = useUser();
 
   return (
     <>
-      {/* Post Mail Modal */}
-      {isPostMailOpen && (
-        <PostMail
-          isOpen={isPostMailOpen}
-          closeModal={() => setIsPostMailOpen(false)}
-        />
-      )}
-
       {/* Post News Modal */}
       {postNewsOpen && (
         <PostNews
@@ -71,7 +61,7 @@ const Articles = () => {
             </p>
           </div>
 
-          {/* Action Buttons - Post Email, Articles, & Post Article*/}
+          {/* Action Buttons - Knowledge Base, Post News, Articles & Post Article */}
           <div className="flex flex-wrap items-center gap-4">
             <Link
               href="/articles"
@@ -88,15 +78,6 @@ const Articles = () => {
               >
                 <NewsPostIcon />
                 Post News
-              </button>
-            )}
-            {isSuper && (
-              <button
-                onClick={() => setIsPostMailOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-neutral-900 px-3 py-2 text-sm text-white transition-colors duration-200 hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200"
-              >
-                <MailPlus className="h-4 w-4" />
-                Mail Dispatch
               </button>
             )}
             <div className="inline-flex h-fit w-fit items-center gap-1 rounded-2xl border border-neutral-200 bg-neutral-50 p-1 shadow-inner dark:border-neutral-800 dark:bg-neutral-950">

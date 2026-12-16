@@ -1,7 +1,7 @@
 "use client";
 
 import { Plus, Trash2 } from "lucide-react";
-import FormAsterisk from "../../FormAsterisk";
+import FormAsterisk from "@/components/Modules/FormAsterisk";
 
 type DynamicEmailInputProps = {
   label: string;
