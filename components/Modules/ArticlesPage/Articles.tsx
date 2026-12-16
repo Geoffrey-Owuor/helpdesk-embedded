@@ -37,7 +37,7 @@ const Articles = () => {
   const [isPostMailOpen, setIsPostMailOpen] = useState(false);
   const [postNewsOpen, setPostNewsOpen] = useState(false);
 
-  const { role } = useUser();
+  const { role, isSuper } = useUser();
 
   return (
     <>
@@ -90,7 +90,7 @@ const Articles = () => {
                 Post News
               </button>
             )}
-            {role !== "user" && (
+            {isSuper && (
               <button
                 onClick={() => setIsPostMailOpen(true)}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-neutral-900 px-3 py-2 text-sm text-white transition-colors duration-200 hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200"
